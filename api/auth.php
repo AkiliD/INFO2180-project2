@@ -8,8 +8,8 @@ if (!isset($_SESSION['user_id])) {
 
     echo json_encode([
         'success' => false,
-        'message' => 'You are not logged in. Ypu must be logged in to access this resource.'
-        ]))
+        'message' => 'You are not logged in. You must be logged in to access this resource.'
+        ]);
 
         exit;
 }
