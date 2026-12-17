@@ -31,6 +31,7 @@ $isAdmin = ($_SESSION['role'] ?? '') === 'Admin';
     <link rel="stylesheet" href="./css/dashboard.css">
     <link rel="stylesheet" href="./css/user.css">
     <link rel="stylesheet" href="./css/new-user.css">
+    <link rel="stylesheet" href="./css/contact.css">
 </head>
 
 <body>
