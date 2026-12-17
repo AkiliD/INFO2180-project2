@@ -25,7 +25,7 @@
                 </div>               
             </div>
             <!-- Section to display client contact information: Email, Company, Telephone, Assigned To -->
-            <dl id="contact-info">
+            <dl id="contact-info" class="card">
                 <div class="contact-details">
                     <dt>Email</dt>
                     <dd id="contact-email">michael.scott@paper.co</dd>
@@ -48,7 +48,7 @@
 
             </dl>
             <!-- Section to display previously entered notes. Contains three areas per note: user who entered, message and datetime entered. -->
-            <div id="notes">
+            <div id="notes" class="card">
                 <h3 id="notes-header"> <img src="./icons/notes.svg" width="15" alt=""> Notes </h3>
 
                 <div id="note-entries">
