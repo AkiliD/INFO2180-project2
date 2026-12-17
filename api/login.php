@@ -4,7 +4,7 @@ session_start();
 
 header('Content-Type: application/json');
 
-if ($_Server['REQUEST_METHOD'] !== 'POST') {
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_reponse_code(405);
     echo json_encode([
         'success' => false,
