@@ -1,0 +1,145 @@
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-size: 16px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: black;
+    margin: 0;
+}
+
+header {
+    background-color: #1f2937;
+    color: white;
+}
+
+header h1 {
+    font-size: 16px;
+}
+
+#header-content {
+    display: flex;
+    gap: 10px;
+    padding: 15px 25px;
+    align-items: center;
+
+}
+
+.icon {
+    width: 15px;
+    height: 20px;
+}
+
+main {
+    display: grid;
+    grid-template-columns: 1fr 7fr;
+}
+
+aside {
+    font-weight: bold;
+}
+
+ul {
+    margin-bottom: 0;
+    margin-left: 1em;
+    padding: 0;
+}
+
+li {
+    list-style: none;
+    padding-bottom: 0.75em;
+}
+
+ul a {
+    text-decoration: none;
+}
+
+.nav-links {
+    border-right: 1px lightgray solid;
+}
+
+.logout {
+    border-top: 1px lightgray solid;
+}
+
+.top-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.record-info{
+    flex-grow: 1;
+}
+
+.record-info h2 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.record-info .timestamp-data {
+    margin: 0;
+    font-size: 0.875rem;
+    color: #475569;
+}
+
+.assign-buttons {
+    display: flex;
+    gap: 0.25rem;
+    align-items: center;
+}
+
+.assign-buttons button {
+    padding: 0.5rem 1rem;
+    border-style: none;
+    border-radius: 5px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    font-family: inherit;
+    color: #000000;
+    cursor: pointer;
+}
+
+.assign-buttons button{
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.assign-buttons button:hover {
+    filter: brightness(80%);
+}
+
+#btn-assign-to-me {
+    background-color: #4ade80;
+}
+
+#btn-switch-type {
+    background-color: #fbbf24;
+}
+
+.assign-buttons button::before {
+    font-size: 1.125rem;
+}
+
+#btn-assign-to-me::before {
+    content: "\270B\FE0E";
+}
+
+#btn-switch-type::before {
+    content: "⇄";
+}
+
+#app-area {
+    min-height: 90vh;
+    padding: 2rem;
+}
+
+#app-area form {
+    background-color: #f3f4f6;
+}
