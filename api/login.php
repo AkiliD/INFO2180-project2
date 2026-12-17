@@ -1,4 +1,7 @@
 <?php
+
+session_start();
+
 header('Content-Type: application/json');
 
 if ($_Server['REQUEST_METHOD'] !== 'POST') {
