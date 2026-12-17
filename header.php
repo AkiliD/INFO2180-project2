@@ -1,3 +1,14 @@
+
+<?php
+session_start();
+
+header('Cache-Control: no-store');
+
+if (empty($_SESSION['user_id'])) {
+    header('Location: ./login.html');
+    exit;
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,7 +20,7 @@
 <body>
     <header>
         <div id="header-content">
-            <img src="./icons/dolphin.png" class="icon">
+            <img src="./crm-icons/dolphin.png" class="icon">
             <h1>Dolphin CRM</h1>
         </div>
     </header>
@@ -17,14 +28,14 @@
         <aside>
             <section class="nav-links">
                 <ul>
-                    <li><a href="#"><img src="./icons/home.svg" height="16px"> Home </a></li>
-                    <li><a href="#"><img src="./icons/user-circle.svg" height="16px"> New Contact </a></li>
-                    <li><a href="#"><img src="./icons/users.svg" height="16px"> Users </a></li>
+                    <li><a href="#"><img src="./crm-icons/home.svg" height="16px"> Home </a></li>
+                    <li><a href="#"><img src="./crm-icons/user-circle.svg" height="16px"> New Contact </a></li>
+                    <li><a href="#"><img src="./crm-icons/users.svg" height="16px"> Users </a></li>
                 </ul>
             </section>
             <section class="nav-links logout">
                 <ul>
-                    <li><a href="#"><img src="./icons/logout.svg" height="16px"> Logout </a></li>
+                    <li><a href="#"><img src="./crm-icons/logout.svg" height="16px"> Logout </a></li>
                 </ul>
             </section>
             
