@@ -51,14 +51,14 @@ $isAdmin = ($_SESSION['role'] ?? '') === 'Admin';
 
                 <li>
                     <a href="./index.php" class="active">
-                        <img src="./icons/home.svg" alt="" height="16">
+                        <img src="./crm-icons/home.svg" alt="" height="16">
                         Home
                     </a>
                 </li>
 
                 <li>
                     <a href="./header.php">
-                        <img src="./icons/user-circle.svg" alt="" height="16">
+                        <img src="./crm-icons/user-circle.svg" alt="" height="16">
                         New Contact
                     </a>
                 </li>
@@ -67,7 +67,7 @@ $isAdmin = ($_SESSION['role'] ?? '') === 'Admin';
 
                     <li>
                         <a href="#users" id="users-btn">
-                            <img src="./icons/users.svg" alt="" height="16">
+                            <img src="./crm-icons/users.svg" alt="" height="16">
                             Users
                         </a>
                     </li>
@@ -76,7 +76,7 @@ $isAdmin = ($_SESSION['role'] ?? '') === 'Admin';
 
                 <li>
                     <a href="#" id="logout-btn">
-                        <img src="./icons/logout.svg" alt="" height="16">
+                        <img src="./crm-icons/logout.svg" alt="" height="16">
                         Logout
                     </a>
                 </li>
