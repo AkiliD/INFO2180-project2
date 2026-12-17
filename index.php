@@ -58,7 +58,7 @@ $isAdmin = ($_SESSION['role'] ?? '') === 'Admin';
                 </li>
 
                 <li>
-                    <a href="./header.php">
+                    <a href="./header.php" id="new-contact-btn">
                         <img src="./crm-icons/user-circle.svg" alt="" height="16">
                         New Contact
                     </a>
