@@ -24,26 +24,46 @@ if (empty($_SESSION['user_id'])) {
             <img src="./crm-icons/dolphin.png" class="icon">
             <h1>Dolphin CRM</h1>
         </div>
-    </header>
-    <main>
-        <aside>
-            <section class="nav-links">
-                <ul>
-                    <li><a href="#"><img src="./crm-icons/home.svg" height="16px"> Home </a></li>
-                    <li><a href="#"><img src="./crm-icons/user-circle.svg" height="16px"> New Contact </a></li>
-                    <li><a href="#"><img src="./crm-icons/users.svg" height="16px"> Users </a></li>
-                </ul>
-            </section>
-            <section class="nav-links logout">
-                <ul>
-                    <li><a href="#"><img src="./crm-icons/logout.svg" height="16px"> Logout </a></li>
-                </ul>
-            </section>
-            
+     </header>
+
+    <div class="layout-container">
+        <aside class="sidebar">
+            <ul class="sidebar-menu">
+                <li>
+                    <a href="./index.php">
+                        <img src="./crm-icons/home.svg" alt="" height="16">
+                        Home
+                    </a>
+                </li>
+
+                <li>
+                    <a href="./header.php" class="active">
+                        <img src="./crm-icons/user-circle.svg" alt="" height="16">
+                        New Contact
+                    </a>
+                </li>
+
+                <?php if ($isAdmin): ?>
+                    <li>
+                        <a href="#" id="users-btn">
+                            <img src="./crm-icons/users.svg" alt="" height="16">
+                            Users
+                        </a>
+                    </li>
+                <?php endif; ?>
+
+                <li>
+                    <a href="#" id="logout-btn">
+                        <img src="./crm-icons/logout.svg" alt="" height="16">
+                        Logout
+                    </a>
+                </li>
+            </ul>
         </aside>
-        <section id="app-area">
-            <h2> APPLICATION AREA</h2>            
-        </section>
-    </main>    
+
+        <main class="main-content" id="app-view">
+            <h2 class="contact-page-title">New Contact</h2>
+        </main>
+    </div>
 </body>
 </html>
