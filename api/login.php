@@ -5,20 +5,20 @@ session_start();
 header('Content-Type: application/json');
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    http_reponse_code(405);
+    http_response_code(405);
     echo json_encode([
         'success' => false,
         'message' => 'Invalid request method.'
     ]);
     exit;
 }
-require_once __DIR__ . '/../DB.php';
+require_once __DIR__ . '/../db.php';
 
-$date = json_decode(file_get_contents('php://input'), true);
+$data = json_decode(file_get_contents('php://input'), true);
 $email = trim($data['email'] ?? '');
 $password = $data['password'] ?? '';
 
-if (!filter_var($email, FILTER_VALIDATE_EMIAL) || $password === '') {
+if (!filter_var($email, FILTER_VALIDATE_EMAIL) || $password === '') {
     http_response_code(400);
     echo json_encode([
         'success' => false,
@@ -29,7 +29,7 @@ if (!filter_var($email, FILTER_VALIDATE_EMIAL) || $password === '') {
 
 try {
     $sql = "SELECT id, firstname, lastname, email, password, role
-    FROM user
+    FROM users
     WHERE email = :email
     LIMIT 1";
 
@@ -37,7 +37,7 @@ try {
     $stmt->execute([':email' => $email]);
     $user = $stmt->fetch();
 
-    if (!$user && password_verify($password, $user['password'])) {
+    if ($user && password_verify($password, $user['password'])) {
         session_regenerate_id(true);
         
         $_SESSION['user_id'] = $user['id'];
@@ -46,7 +46,7 @@ try {
         $_SESSION['email'] = $user['email'];
         $_SESSION['role'] = $user['role'];
 
-        uset($user['password']);
+        unset($user['password']);
 
         echo json_encode([
             'success' => true,
@@ -59,7 +59,7 @@ try {
         echo json_encode([
             'success' => false,
             'message' => 'Invalid email or password.'
-        ])
+        ]);
     }
 } catch (PDOException $e) {
     error_log('Login error: ' . $e->getMessage());
