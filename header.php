@@ -15,7 +15,8 @@ if (empty($_SESSION['user_id'])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dolphin CRM</title>
-    <link href="./style.css" rel="stylesheet"/> 
+    <link rel="stylesheet" href="./css/dashboard.css">
+    <link rel="stylesheet" href="./css/contact.css">
 </head>
 <body>
     <header>
