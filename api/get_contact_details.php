@@ -1,22 +1,21 @@
 <?php
 
 require_once __DIR__ . "/auth.php";
-require_once __DIR__ . "/../db.php";
+require_once __DIR__ . "/response_helper.php";
 
-
-
+// Validate that the contact ID is a positive integer.
 $contact_id = filter_var($_GET['id'] ?? null, FILTER_VALIDATE_INT, [
     'options' => ['min_range' => 1]
 ]);
-
+// If 'id' value is null or invalid
 if ( $contact_id === false){ 
-    http_response_code(400);    
-    echo json_encode([
-    'success' => false
-]);
-    exit;
+    errorResponse(400, "A valid contact ID is required.");
 } 
 
+/*  SQL statement for querying database:
+    Two joins are used to retrieve user's associated with contact.
+*/
+require_once __DIR__ . "/../db.php"; // Create link once id is validated. 
 
 $sql = "SELECT
     c.*,
@@ -27,22 +26,21 @@ INNER JOIN users cn ON c.created_by = cn.id
 INNER JOIN users an ON c.assigned_to = an.id
 WHERE c.id = :contact_id";
 
-$contact = selectOne($conn, $sql, ["contact_id" => $contact_id]);
+// Returns top matching item, if none exists returns false.
+try {
+    $contact = selectOne($conn, $sql, ["contact_id" => $contact_id]);
 
-if ($contact === false){
-    http_response_code(404);
-    echo json_encode([
-        'success' => false,
-        'response' => 'No matching data found'
-    ]);
-} else {
-    http_response_code(200);
-    echo json_encode([
-    'success' => true,
-    'response' => $contact
-    ]);
+    if ($contact === false){
+    errorResponse(404, "Contact not found"); // No contact found, error response. 
+    }
+
+    sendResponse(200, ['contact' => $contact]); // Successful - value returned!
+} 
+catch (PDOException $e) {
+    errorResponse(500, "An unexpected error occurred while retrieving the contact."); // Database connection or SQL syntax issues. 
 }
 
 
 
-exit;
+
+

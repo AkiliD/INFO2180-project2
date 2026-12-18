@@ -1,6 +1,13 @@
 <?php
 
-function sendResponse(int $statusCode, array $data)
+/*
+* response_helper.php is a helper used to generate HTTP responses
+* Use errorResponse() for error responses
+* Use sendResponse() for responses with http code within the 200 range. 
+*/
+
+
+function sendResponse(int $statusCode, array $data) : never
 {
     http_response_code($statusCode);
 
@@ -12,7 +19,7 @@ function sendResponse(int $statusCode, array $data)
 }
 
 
-function errorResponse(int $statusCode, string $message)
+function errorResponse(int $statusCode, string $message) : never
 {
     sendResponse(
         $statusCode, 
